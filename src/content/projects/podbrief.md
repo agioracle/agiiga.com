@@ -1,7 +1,7 @@
 ---
 title: PodBrief
 href: https://podbrief.xyz/
-description: Find the ideas within the conversation.
+description: 在声音深处，看见思想.
 category: Podcasts
 order: 20
 ---

@@ -27,7 +27,7 @@ export const seo = {
 };
 
 export const notebook = {
-  name: 'agi’s notes',
+  name: 'Notes',
   description: site.lede,
 };
 

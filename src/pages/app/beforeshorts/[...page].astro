@@ -9,7 +9,7 @@ import type { ImageMetadata } from 'astro';
 // analytics, external font requests, and the main site's theme storage.
 export async function getStaticPaths() {
   const assets = import.meta.glob<ImageMetadata>(
-    '../../../../public/app/beforeshorts/assets/*.{jpg,png}',
+    '../../../content/projects/images/beforeshorts/*.{jpg,png}',
     { eager: true, import: 'default' },
   );
   let html = product;
@@ -18,10 +18,13 @@ export async function getStaticPaths() {
     const icon = name === 'icon.png';
     const large = await getImage({ src, width: icon ? 264 : 660, format: 'webp', quality: 85 });
     const small = await getImage({ src, width: icon ? 88 : 330, format: 'webp', quality: 85 });
-    html = html.replace(
-      `src="/app/beforeshorts/assets/${name}"`,
+    html = html.replaceAll(
+      `data-project-image="${name}"`,
       `src="${large.src}" srcset="${small.src} ${icon ? 88 : 330}w, ${large.src} ${icon ? 264 : 660}w" sizes="${icon ? '88px' : '(max-width: 1100px) 30vw, 330px'}"`,
     );
+  }
+  if (html.includes('data-project-image=')) {
+    throw new Error('BeforeShorts page references an image missing from content/projects/images.');
   }
   return [
     { params: { page: undefined }, props: { html } },

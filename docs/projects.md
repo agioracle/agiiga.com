@@ -27,5 +27,9 @@ Store project images in `src/content/projects/images/`, grouped by project when
 helpful. For example, `beforeshorts.md` uses
 `./images/beforeshorts/icon.png` and `./images/beforeshorts/en-US-01-wallet.jpg`.
 Astro validates them and generates responsive WebP variants during the build.
+The BeforeShorts product page reads all seven app images from the same directory;
+there are no duplicate project images under `public/`. In its HTML template,
+`data-project-image="filename"` is replaced with responsive image URLs at build
+time. An unknown filename fails the build instead of publishing a broken image.
 Project links may be local paths or HTTP(S) URLs. Project files define list
 entries; their links point to the existing app pages or external websites.

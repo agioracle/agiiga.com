@@ -1,6 +1,6 @@
 # Homepage design verification
 
-Reviewed on 2026-12-06 as an ordinary extension of the existing Monoline notes system. The owner approved the simple notes style and direct implementation; this pass does not establish a new global visual identity. The finish review's disposition is **ship at the scored-fix scope**, after the below-360px product-column correction.
+Reviewed on 2026-12-06 as an ordinary extension of the existing Monoline notes system. The owner approved the simple notes style and direct implementation; this pass does not establish a new global visual identity. The finish review's disposition is **ship at the scored-fix and image-delivery regression scopes**, after the below-360px product-column correction.
 
 ## Evidence checked
 
@@ -25,3 +25,7 @@ The page's display heading, rounded featured panel, CTA, avatar, and screenshot 
 The 320px introduction wraps more heavily, and the dark capture gives the dark avatar less separation from its background. These observations are not new reusable design rules or additional repairs. The finish review's scoped acceptance remains unchanged. Arrow glyphs and local type choices likewise receive no new global endorsement from this documentation pass.
 
 Production deployment and domain migration are separate from visual acceptance; their pending gates are recorded in `docs/migration/agiiga.md`.
+
+## Image delivery verification
+
+A subsequent Lighthouse check identified oversized original image transfers. The homepage now uses Astro Image and the migrated product route uses getImage to serve responsive WebP variants, retaining all seven original app assets. The same four homepage captures and the product-mobile capture were refreshed from the production build. The finish reviewer confirmed preserved composition, proportions, and adequate image clarity with no material visual regression; the responsive fix remains resolved.

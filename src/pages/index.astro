@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import avatar from '../../public/agi-avatar.png';
+import appIcon from '../../public/app/beforeshorts/assets/icon.png';
+import wallet from '../../public/app/beforeshorts/assets/zh-Hans-01-wallet.jpg';
 import { getNotes, isoDate, notePath } from '../lib/notes';
 
 const notes = (await getNotes()).slice(0, 3);
@@ -27,7 +31,16 @@ const notes = (await getNotes()).slice(0, 3);
           聊一聊 <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <img class="avatar" src="/agi-avatar.png" width="112" height="112" alt="agi 的头像" />
+      <Image
+        class="avatar"
+        src={avatar}
+        width={112}
+        widths={[64, 112, 224]}
+        sizes="(max-width: 600px) 64px, 112px"
+        format="webp"
+        alt="agi 的头像"
+        loading="eager"
+      />
     </section>
 
     <section aria-labelledby="work-title">
@@ -37,11 +50,13 @@ const notes = (await getNotes()).slice(0, 3);
       </div>
       <article class="featured">
         <div class="featured-copy">
-          <img
+          <Image
             class="app-icon"
-            src="/app/beforeshorts/assets/icon.png"
-            width="56"
-            height="56"
+            src={appIcon}
+            width={56}
+            widths={[56, 112, 168]}
+            sizes="56px"
+            format="webp"
             alt=""
           />
           <h3>
@@ -59,10 +74,13 @@ const notes = (await getNotes()).slice(0, 3);
           </p>
         </div>
         <a class="app-preview" href="/app/beforeshorts/" aria-label="查看 BeforeShorts 应用介绍">
-          <img
-            src="/app/beforeshorts/assets/zh-Hans-01-wallet.jpg"
-            width="1206"
-            height="2622"
+          <Image
+            src={wallet}
+            width={230}
+            widths={[230, 460, 690]}
+            sizes="(max-width: 359px) 95px, (max-width: 600px) 115px, 230px"
+            format="webp"
+            quality={85}
             alt="BeforeShorts 时间钱包，数值为演示数据"
             loading="lazy"
           />

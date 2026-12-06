@@ -2,12 +2,29 @@
 import product from '../../../data/beforeshorts/index.html?raw';
 import support from '../../../data/beforeshorts/support.html?raw';
 import privacy from '../../../data/beforeshorts/privacy.html?raw';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 // Render the complete migrated documents, keeping the policy free of
 // analytics, external font requests, and the main site's theme storage.
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const assets = import.meta.glob<ImageMetadata>(
+    '../../../../public/app/beforeshorts/assets/*.{jpg,png}',
+    { eager: true, import: 'default' },
+  );
+  let html = product;
+  for (const [path, src] of Object.entries(assets)) {
+    const name = path.split('/').pop()!;
+    const icon = name === 'icon.png';
+    const large = await getImage({ src, width: icon ? 264 : 660, format: 'webp', quality: 85 });
+    const small = await getImage({ src, width: icon ? 88 : 330, format: 'webp', quality: 85 });
+    html = html.replace(
+      `src="/app/beforeshorts/assets/${name}"`,
+      `src="${large.src}" srcset="${small.src} ${icon ? 88 : 330}w, ${large.src} ${icon ? 264 : 660}w" sizes="${icon ? '88px' : '(max-width: 1100px) 30vw, 330px'}"`,
+    );
+  }
   return [
-    { params: { page: undefined }, props: { html: product } },
+    { params: { page: undefined }, props: { html } },
     { params: { page: 'support' }, props: { html: support } },
     { params: { page: 'privacy' }, props: { html: privacy } },
   ];

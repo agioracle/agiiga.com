@@ -23,7 +23,7 @@ Product name changed to BeforeShorts. Policy publisher remains TokenDance and co
 - Other old-host paths keep their existing paths on the new host, including RSS and assets.
 - `www.agiiga.com/*` → `agiiga.com/*` if that optional domain is attached later.
 
-The primary domain and preview domains do not redirect. Do not deploy this branch to production until the apex domain is active; otherwise the existing notes hostname will redirect to an unavailable destination.
+The primary domain and preview domains do not redirect. The apex was verified over HTTPS before the redirect middleware was published to production.
 
 ## Deployment and DNS gate
 
@@ -37,17 +37,24 @@ The complete GoDaddy zone was exported from the owner's signed-in `wallezen` Chr
 
 `dns-backups/cloudflare-pre-cutover-2026-12-06.json` records the target configuration before apex binding. A direct query to 1.1.1.1 returned no parent DS answer, with a signed negative .com response. After the nameserver change, public queries confirmed all three Feishu MX priorities and all three original TXT values. The old notes hostname still returned HTTP 200 while apex initialization was pending.
 
-Remaining cutover steps:
+Completed cutover:
 
 1. **Complete:** source zone exported and application records compared; no parent DS record found.
 2. **Complete:** Cloudflare free zone prepared; original application records preserved, missed notes record added, assigned nameservers recorded above.
 3. **Complete:** the owner changed nameservers at GoDaddy; public NS, MX, TXT and old notes availability checks passed.
 4. **Complete:** `agiiga.com` added to Pages, DNS replacement confirmed, and verified HTTPS returned HTTP 200. Keep `notes.agiiga.com` attached so its redirects work.
-5. Merge the reviewed website branch to `main`, wait for Pages deployment, then verify the primary homepage, notes, all app pages, RSS, sitemap and host redirects.
-6. Only after the new app URLs return the expected pages, copy the three prepared files from `docs/migration/tokendance-redirects/` to the matching paths under `../tokendance.github.io/App/beforescroll/`. Commit and publish that old site's changes, and update its homepage BeforeScroll links to BeforeShorts at the new URL. GitHub Pages provides HTML redirects rather than configurable HTTP 301 responses; the templates preserve query strings and fragments with JavaScript and provide a meta-refresh/link fallback.
-7. Verify all three old TokenDance URLs and Chinese anchors. App Store Connect URLs are outside this website change; update them separately if desired.
+5. **Complete:** fast-forwarded the reviewed website branch to `main` and pushed `f9827aa95009fa14b6cc60ee469c039982d2f849`. Pages production deployment `faa5f8b0-8f14-4893-9e08-81eda8d40b2e` succeeded in 23 seconds. All new app pages returned HTTP 200 before publishing old-site redirects.
+6. **Complete:** published the three prepared redirect documents and updated the old homepage's BeforeShorts name/links in `agioracle/tokendance.github.io`, commit `c0e5a76`. GitHub Pages serves HTML/JavaScript redirects, with meta-refresh/link fallback. The JavaScript redirects retain query strings and fragments.
+7. **Complete:** verified all three old TokenDance URLs in a real browser with `?from=migration-check#chinese`; each landed at its matching new page with query and fragment intact. The old TokenDance homepage now links directly to the new BeforeShorts URL. App Store Connect metadata was not part of this website change.
 
-Do not copy the templates to the old live site before step 6.
+## Production verification — 2026-12-06
+
+- Cloudflare zone overview confirms the domain is active. Pages custom domains `agiiga.com` and `notes.agiiga.com` both show **Active / SSL enabled**.
+- Normal certificate-verified HTTPS requests return HTTP 200 for `/`, `/notes/`, all three BeforeShorts documents, `/rss.xml`, `/robots.txt`, and `/sitemap-0.xml`. `/notes` normalizes to `/notes/` with HTTP 308.
+- `notes.agiiga.com/?from=legacy` returns HTTP 301 to `https://agiiga.com/notes?from=legacy`; article and RSS redirects preserve their existing paths and query strings. A browser also preserved `#main` through the root redirect and slash normalization.
+- New-host `/App/beforescroll/privacy/?from=legacy` returns HTTP 301 to the matching BeforeShorts privacy page with the query intact.
+- Live homepage identity, both notebook entries, all bilingual app content and the App Store link were checked. All seven app images loaded successfully from optimized production assets. The privacy document source has no scripts; the production Cloudflare zone adds its email-obfuscation decoder (`/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js`), without adding analytics or external fonts.
+- Public resolvers and the `.com` registry return `julissa.ns.cloudflare.com` and `noel.ns.cloudflare.com`. All three original Feishu MX records/priorities and all three original TXT records remain present.
 
 ## Validation
 

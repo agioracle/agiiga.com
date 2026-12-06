@@ -1,6 +1,6 @@
 # agiiga website migration
 
-Prepared on 2026-12-06. The owner explicitly authorized moving DNS management from GoDaddy to Cloudflare's free plan and changing nameservers. The complete GoDaddy zone backup and Cloudflare record comparison are complete. Production cutover is pending the registrar nameserver change.
+Prepared on 2026-12-06. The owner explicitly authorized moving DNS management from GoDaddy to Cloudflare's free plan and changing nameservers. The owner completed the registrar change; both 1.1.1.1 and 8.8.8.8 now return Cloudflare's assigned nameservers. The apex has been added to Pages and returned HTTP 200 over verified HTTPS before production publication.
 
 ## Routes and preserved content
 
@@ -29,24 +29,20 @@ The primary domain and preview domains do not redirect. Do not deploy this branc
 
 Existing Cloudflare Pages project: `agi-notes`, connected to `agioracle/agi-notes`, production branch `main`, output `dist`, build `pnpm build`. Existing domain `notes.agiiga.com` is active. Existing production commit at inspection: `12f329a8bbc00a22ec16036fb3aa58731705cdd1`.
 
-The apex domain is currently delegated to GoDaddy: `ns27.domaincontrol.com`, `ns28.domaincontrol.com`. Cloudflare's Pages dashboard explicitly requires transferring DNS management before binding `agiiga.com`. Automatic approval review rejected selecting the free DNS plan because the user had not specifically authorized the DNS-management change and its impact on other services. No nameservers were changed and no plan selection was completed. The account may show an incomplete domain onboarding entry.
-
 ## Authorized DNS setup progress
 
-On 2026-12-06, after the owner's explicit authorization, Cloudflare's free plan was selected. The assigned nameservers are `julissa.ns.cloudflare.com` and `noel.ns.cloudflare.com`. No registrar nameservers have been changed.
+On 2026-12-06, Cloudflare's free plan was selected under the owner's explicit authorization. The owner changed the registrar nameservers to `julissa.ns.cloudflare.com` and `noel.ns.cloudflare.com`. Public resolver checks confirmed both nameservers. Pages accepted the apex custom domain and replaced both GoDaddy parked A records with a proxied CNAME to `agi-notes.pages.dev`. The existing notes custom domain remains active.
 
-The complete GoDaddy zone was exported from the owner's signed-in `wallezen` Chrome window and archived at `dns-backups/godaddy-2026-12-06.zone`. It contains 12 source records, including GoDaddy-managed SOA/NS and one Parked A entry. All eight application records (two CNAME, three MX, three TXT) were checked against Cloudflare. The missed `notes` CNAME was added with the original `agi-notes.pages.dev` target. `_domainconnect` was changed from the scan's automatic proxy setting to DNS-only, matching the original CNAME behavior. Reloading the Cloudflare DNS page confirmed both CNAMEs and all six email/verification records persisted. The two scanned A addresses represent GoDaddy's Parked entry and will be replaced when Pages binds the apex. Cloudflare currently uses Auto TTL; original TTLs are preserved in the source backup.
+The complete GoDaddy zone was exported from the owner's signed-in `wallezen` Chrome window and archived at `dns-backups/godaddy-2026-12-06.zone`. It contains 12 source records, including GoDaddy-managed SOA/NS and one Parked A entry. All eight application records (two CNAME, three MX, three TXT) were checked against Cloudflare. The missed `notes` CNAME was added with the original `agi-notes.pages.dev` target. `_domainconnect` was changed from the scan's automatic proxy setting to DNS-only, matching the original CNAME behavior. Reloading the Cloudflare DNS page confirmed both CNAMEs and all six email/verification records persisted. The two scanned A addresses represented GoDaddy's Parked entry and were replaced during Pages binding. Cloudflare currently uses Auto TTL; original TTLs are preserved in the source backup.
 
-`dns-backups/cloudflare-pre-cutover-2026-12-06.json` records the observed target configuration and comparison. A direct query to 1.1.1.1 returned no parent DS answer, with a signed negative .com response; delegation still points to ns27/ns28.domaincontrol.com.
-
-The owner explicitly permitted reading and operating the signed-in GoDaddy window, including visible tab titles. The export succeeded, but after a browser-control reset automatic review rejected rebinding the entire Chrome app, requiring a tab-scoped connection unavailable for that signed-in profile. No workaround or registrar mutation was attempted after that rejection. The remaining nameserver update requires manual user control or a properly connected GoDaddy tab. Pages was checked again and still requires DNS transfer completion before it will bind the apex.
+`dns-backups/cloudflare-pre-cutover-2026-12-06.json` records the target configuration before apex binding. A direct query to 1.1.1.1 returned no parent DS answer, with a signed negative .com response. After the nameserver change, public queries confirmed all three Feishu MX priorities and all three original TXT values. The old notes hostname still returned HTTP 200 while apex initialization was pending.
 
 Remaining cutover steps:
 
 1. **Complete:** source zone exported and application records compared; no parent DS record found.
 2. **Complete:** Cloudflare free zone prepared; original application records preserved, missed notes record added, assigned nameservers recorded above.
-3. Change the nameservers at GoDaddy, then verify authoritative DNS and existing services. If DNSSEC is enabled, handle the delegation transition without leaving a stale DS record.
-4. Add `agiiga.com` to the existing Pages project's custom domains and verify HTTPS activation. Keep `notes.agiiga.com` attached so its redirects work.
+3. **Complete:** the owner changed nameservers at GoDaddy; public NS, MX, TXT and old notes availability checks passed.
+4. **Complete:** `agiiga.com` added to Pages, DNS replacement confirmed, and verified HTTPS returned HTTP 200. Keep `notes.agiiga.com` attached so its redirects work.
 5. Merge the reviewed website branch to `main`, wait for Pages deployment, then verify the primary homepage, notes, all app pages, RSS, sitemap and host redirects.
 6. Only after the new app URLs return the expected pages, copy the three prepared files from `docs/migration/tokendance-redirects/` to the matching paths under `../tokendance.github.io/App/beforescroll/`. Commit and publish that old site's changes, and update its homepage BeforeScroll links to BeforeShorts at the new URL. GitHub Pages provides HTML redirects rather than configurable HTTP 301 responses; the templates preserve query strings and fragments with JavaScript and provide a meta-refresh/link fallback.
 7. Verify all three old TokenDance URLs and Chinese anchors. App Store Connect URLs are outside this website change; update them separately if desired.

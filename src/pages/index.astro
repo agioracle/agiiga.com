@@ -3,32 +3,32 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import avatar from '../../public/agi-avatar.png';
 import appIcon from '../../public/app/beforeshorts/assets/icon.png';
-import wallet from '../../public/app/beforeshorts/assets/zh-Hans-01-wallet.jpg';
+import wallet from '../../public/app/beforeshorts/assets/en-US-01-wallet.jpg';
 import { getNotes, isoDate, notePath } from '../lib/notes';
 
 const notes = (await getNotes()).slice(0, 3);
 ---
 
 <Base
-  description="我是 agi，一名程序员、创作者和独立开发者。在这里分享我做的产品、写下的笔记，以及对生活的好奇。"
+  description="I'm agi, a programmer, creator, and indie hacker. Explore my notes, projects, and things I build."
   home
 >
   <div class="home max-w-wide mx-auto px-4">
     <section class="introduction" aria-labelledby="hello">
       <div>
         <h1 id="hello">
-          你好，我是 agi<span aria-hidden="true">.</span>
+          Hi, I’m agi<span aria-hidden="true">.</span>
         </h1>
         <p class="identity" lang="en">
           A programmer, a creator & an indie hacker.
         </p>
         <p class="intro-copy">
-          写代码，做产品，记录思考。
+          I write code, build products, and take notes.
           <br />
-          在这颗暗淡蓝点上，保持好奇，持续创造。
+          Staying curious and creating on this Pale Blue Dot.
         </p>
         <a class="text-link" href="mailto:agioracle@gmail.com">
-          聊一聊 <span aria-hidden="true">↗</span>
+          Get in touch <span aria-hidden="true">↗</span>
         </a>
       </div>
       <Image
@@ -38,14 +38,34 @@ const notes = (await getNotes()).slice(0, 3);
         widths={[64, 112, 224]}
         sizes="(max-width: 600px) 64px, 112px"
         format="webp"
-        alt="agi 的头像"
+        alt="Portrait of agi"
         loading="eager"
       />
     </section>
 
+    <section class="notebook" aria-labelledby="notes-title">
+      <div class="section-heading">
+        <h2 id="notes-title">Notes</h2>
+        <a href="/notes">
+          All notes <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="notes-lede" lang="en">
+        On this Pale Blue Dot, we dream, we doubt, we love, and we create.
+      </p>
+      <ul class="recent-notes">
+        {notes.map((note) => (
+          <li>
+            <time datetime={isoDate(note.data.date)}>{isoDate(note.data.date)}</time>
+            <a href={notePath(note)}>{note.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section aria-labelledby="work-title">
       <div class="section-heading">
-        <h2 id="work-title">做过的东西</h2>
+        <h2 id="work-title">Projects</h2>
         <span lang="en">Selected work</span>
       </div>
       <article class="featured">
@@ -62,18 +82,19 @@ const notes = (await getNotes()).slice(0, 3);
           <h3>
             <a href="/app/beforeshorts/">BeforeShorts</a>
           </h3>
-          <p class="app-tagline">先赚取时间，再享受刷手机。</p>
+          <p class="app-tagline">Earn screen time. Enjoy your scroll.</p>
           <p class="app-description">
-            把散步、阅读和专注变成时间钱包里的分钟数，让每一次刷手机，都成为自己安排的休息。
+            Turn walks, reading, and focus into screen time. Save it in your wallet and choose when
+            to take a break.
           </p>
           <a class="app-link" href="/app/beforeshorts/">
-            了解 BeforeShorts <span aria-hidden="true">→</span>
+            Explore the app <span aria-hidden="true">→</span>
           </a>
           <p class="platform" lang="en">
             iPhone · iOS 17+
           </p>
         </div>
-        <a class="app-preview" href="/app/beforeshorts/" aria-label="查看 BeforeShorts 应用介绍">
+        <a class="app-preview" href="/app/beforeshorts/" aria-label="Explore BeforeShorts">
           <Image
             src={wallet}
             width={230}
@@ -81,7 +102,7 @@ const notes = (await getNotes()).slice(0, 3);
             sizes="(max-width: 359px) 95px, (max-width: 600px) 115px, 230px"
             format="webp"
             quality={85}
-            alt="BeforeShorts 时间钱包，数值为演示数据"
+            alt="BeforeShorts time wallet with fictional demonstration data"
             loading="lazy"
           />
         </a>
@@ -93,7 +114,7 @@ const notes = (await getNotes()).slice(0, 3);
               PodBrief <span aria-hidden="true">↗</span>
             </a>
           </h3>
-          <p>在声音深处，看见思想。</p>
+          <p>Find the ideas within the conversation.</p>
         </div>
         <span class="project-kind" lang="en">
           Podcasts
@@ -106,32 +127,12 @@ const notes = (await getNotes()).slice(0, 3);
               Promptfolio <span aria-hidden="true">↗</span>
             </a>
           </h3>
-          <p>收集、管理与重混 AI 绘画提示词。</p>
+          <p>Collect, organize, and remix AI art prompts.</p>
         </div>
         <span class="project-kind" lang="en">
           AI & creativity
         </span>
       </div>
-    </section>
-
-    <section class="notebook" aria-labelledby="notes-title">
-      <div class="section-heading">
-        <h2 id="notes-title">留在纸上的思考</h2>
-        <a href="/notes">
-          全部笔记 <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <p class="notes-lede" lang="en">
-        On this Pale Blue Dot, we dream, we doubt, we love, and we create.
-      </p>
-      <ul class="recent-notes">
-        {notes.map((note) => (
-          <li>
-            <time datetime={isoDate(note.data.date)}>{isoDate(note.data.date)}</time>
-            <a href={notePath(note)}>{note.data.title}</a>
-          </li>
-        ))}
-      </ul>
     </section>
   </div>
 </Base>
@@ -295,7 +296,7 @@ const notes = (await getNotes()).slice(0, 3);
     text-align: right;
   }
   .notebook {
-    margin-top: 4rem;
+    margin-bottom: 4rem;
   }
   .notes-lede {
     max-width: 55ch;
@@ -371,7 +372,7 @@ const notes = (await getNotes()).slice(0, 3);
       font-size: 0.9rem;
     }
     .notebook {
-      margin-top: 3rem;
+      margin-bottom: 3rem;
     }
   }
   @media (max-width: 359px) {

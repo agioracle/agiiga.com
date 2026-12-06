@@ -3,7 +3,7 @@ export const site = {
   name: 'agiiga',
   description: 'On this Pale Blue Dot, we dream, we doubt, we love, and we create.',
   url: 'https://agiiga.com',
-  locale: 'zh-CN', // BCP 47, e.g. 'en', 'ko'
+  locale: 'en', // BCP 47, e.g. 'en', 'ko'
   author: 'agioracle', // Fictional demo author. Replace with your name
   defaultOgImage: '/og-default.png',
   // The README line on the home page, above the table of notes. One or two sentences.

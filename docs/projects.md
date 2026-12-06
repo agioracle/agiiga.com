@@ -22,7 +22,10 @@ Lower `order` values appear first; matching values are sorted by filename.
 link, category, or order updates both lists at the next build.
 
 The optional `featured` fields enable the existing image showcase. See
-`beforeshorts.md` for an example. Image paths are relative to the Markdown file;
+`beforeshorts.md` for an example. Image paths are relative to the Markdown file.
+Store project images in `src/content/projects/images/`, grouped by project when
+helpful. For example, `beforeshorts.md` uses
+`./images/beforeshorts/icon.png` and `./images/beforeshorts/en-US-01-wallet.jpg`.
 Astro validates them and generates responsive WebP variants during the build.
 Project links may be local paths or HTTP(S) URLs. Project files define list
 entries; their links point to the existing app pages or external websites.

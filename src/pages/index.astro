@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import avatar from '../../public/agi-avatar.png';
-import appIcon from '../../public/app/beforeshorts/assets/icon.png';
-import wallet from '../../public/app/beforeshorts/assets/en-US-01-wallet.jpg';
 import { getNotes, isoDate, notePath } from '../lib/notes';
+import { getProjects } from '../lib/projects';
+import ProjectsList from '../components/projects/ProjectsList.astro';
 
-const notes = (await getNotes()).slice(0, 3);
+const [allNotes, projects] = await Promise.all([getNotes(), getProjects()]);
+const notes = allNotes.slice(0, 3);
 ---
 
 <Base
@@ -16,20 +17,15 @@ const notes = (await getNotes()).slice(0, 3);
   <div class="home max-w-wide mx-auto px-4">
     <section class="introduction" aria-labelledby="hello">
       <div>
-        <h1 id="hello">
-          Hi, I’m agi<span aria-hidden="true">.</span>
-        </h1>
-        <p class="identity" lang="en">
-          A programmer, a creator & an indie hacker.
+        <p id="hello" class="notes-lede" lang="en">
+          Hi, I’m agi<span aria-hidden="true">, a creator and an indie hacker.</span>
         </p>
-        <p class="intro-copy">
-          I write code, build products, and take notes.
-          <br />
-          Staying curious and creating on this Pale Blue Dot.
+        <p class="notes-lede" lang="en">
+          On this Pale Blue Dot, we dream, we doubt, we love, and we create.
         </p>
-        <a class="text-link" href="mailto:agioracle@gmail.com">
+        <!--<a class="text-link" href="mailto:agioracle@gmail.com">
           Get in touch <span aria-hidden="true">↗</span>
-        </a>
+        </a>-->
       </div>
       <Image
         class="avatar"
@@ -50,9 +46,6 @@ const notes = (await getNotes()).slice(0, 3);
           All notes <span aria-hidden="true">→</span>
         </a>
       </div>
-      <p class="notes-lede" lang="en">
-        On this Pale Blue Dot, we dream, we doubt, we love, and we create.
-      </p>
       <ul class="recent-notes">
         {notes.map((note) => (
           <li>
@@ -66,73 +59,11 @@ const notes = (await getNotes()).slice(0, 3);
     <section aria-labelledby="work-title">
       <div class="section-heading">
         <h2 id="work-title">Projects</h2>
-        <span lang="en">Selected work</span>
-      </div>
-      <article class="featured">
-        <div class="featured-copy">
-          <Image
-            class="app-icon"
-            src={appIcon}
-            width={56}
-            widths={[56, 112, 168]}
-            sizes="56px"
-            format="webp"
-            alt=""
-          />
-          <h3>
-            <a href="/app/beforeshorts/">BeforeShorts</a>
-          </h3>
-          <p class="app-tagline">Earn screen time. Enjoy your scroll.</p>
-          <p class="app-description">
-            Turn walks, reading, and focus into screen time. Save it in your wallet and choose when
-            to take a break.
-          </p>
-          <a class="app-link" href="/app/beforeshorts/">
-            Explore the app <span aria-hidden="true">→</span>
-          </a>
-          <p class="platform" lang="en">
-            iPhone · iOS 17+
-          </p>
-        </div>
-        <a class="app-preview" href="/app/beforeshorts/" aria-label="Explore BeforeShorts">
-          <Image
-            src={wallet}
-            width={230}
-            widths={[230, 460, 690]}
-            sizes="(max-width: 359px) 95px, (max-width: 600px) 115px, 230px"
-            format="webp"
-            quality={85}
-            alt="BeforeShorts time wallet with fictional demonstration data"
-            loading="lazy"
-          />
+        <a href="/projects">
+          All projects <span aria-hidden="true">→</span>
         </a>
-      </article>
-      <div class="project-row">
-        <div>
-          <h3>
-            <a href="https://podbrief.xyz/">
-              PodBrief <span aria-hidden="true">↗</span>
-            </a>
-          </h3>
-          <p>Find the ideas within the conversation.</p>
-        </div>
-        <span class="project-kind" lang="en">
-          Podcasts
-        </span>
       </div>
-      <div class="project-row">
-        <div>
-          <h3>
-            <a href="https://www.promptfolio.art/">
-              Promptfolio <span aria-hidden="true">↗</span>
-            </a>
-          </h3>
-          <p>Collect, organize, and remix AI art prompts.</p>
-        </div>
-        <span class="project-kind" lang="en">
-          AI & creativity
-        </span>
-      </div>
+      <ProjectsList projects={projects} label="Projects" />
     </section>
   </div>
 </Base>
@@ -199,102 +130,6 @@ const notes = (await getNotes()).slice(0, 3);
     font-family: var(--font-mono);
     font-size: 0.75rem;
   }
-  .featured {
-    display: grid;
-    grid-template-columns: 1fr 230px;
-    gap: 2.5rem;
-    padding: 2.5rem;
-    background: var(--surface);
-    overflow: hidden;
-    border-radius: 14px;
-  }
-  .featured-copy {
-    align-self: center;
-  }
-  .app-icon {
-    border-radius: 13px;
-    margin-bottom: 1.25rem;
-  }
-  h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  h3 a {
-    text-decoration: none;
-  }
-  h3 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .app-tagline {
-    margin-top: 0.6rem;
-    font-size: 1.1rem;
-  }
-  .app-description {
-    margin-top: 1rem;
-    line-height: 1.8;
-    color: var(--muted);
-    max-width: 28ch;
-  }
-  .app-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-    padding: 0.7rem 1rem;
-    color: var(--on-primary);
-    background: var(--primary);
-    border-radius: 8px;
-    font-size: 0.875rem;
-    text-decoration: none;
-    transition: background var(--transition-fast);
-  }
-  .app-link:hover {
-    background: var(--primary-hover);
-  }
-  .platform {
-    margin-top: 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--muted);
-  }
-  .app-preview {
-    display: block;
-    align-self: center;
-  }
-  .app-preview img {
-    width: 100%;
-    height: auto;
-    border-radius: 24px;
-    box-shadow: 0 12px 28px #00000016;
-  }
-  .project-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .project-row h3 {
-    font-size: 1.05rem;
-  }
-  .project-row h3 span {
-    color: var(--muted);
-    font-weight: 400;
-    margin-left: 0.4rem;
-  }
-  .project-row p {
-    margin-top: 0.4rem;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  .project-kind {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    text-align: right;
-  }
   .notebook {
     margin-bottom: 4rem;
   }
@@ -340,31 +175,6 @@ const notes = (await getNotes()).slice(0, 3);
       max-width: 26ch;
       line-height: 1.7;
     }
-    .featured {
-      grid-template-columns: minmax(0, 1fr) 115px;
-      gap: 1rem;
-      padding: 1.5rem 1.1rem;
-    }
-    .featured h3 {
-      font-size: 1.1rem;
-    }
-    .app-tagline {
-      font-size: 0.95rem;
-    }
-    .app-description {
-      font-size: 0.85rem;
-    }
-    .app-link {
-      padding: 0.65rem 0.7rem;
-      font-size: 0.75rem;
-      gap: 0.3rem;
-    }
-    .app-preview img {
-      border-radius: 14px;
-    }
-    .project-kind {
-      max-width: 12ch;
-    }
     .recent-notes li {
       gap: 1rem;
     }
@@ -373,12 +183,6 @@ const notes = (await getNotes()).slice(0, 3);
     }
     .notebook {
       margin-bottom: 3rem;
-    }
-  }
-  @media (max-width: 359px) {
-    .featured {
-      grid-template-columns: minmax(0, 1fr) 95px;
-      gap: 0.75rem;
     }
   }
 </style>

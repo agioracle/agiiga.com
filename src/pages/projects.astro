@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectsList from '../components/projects/ProjectsList.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Base title="projects" description="Things I build and work on.">
+  <div class="max-w-wide mx-auto px-4 pt-12">
+    <h1 class="mono flex items-baseline gap-[2ch] text-2xl font-medium">
+      Projects <span class="text-muted text-sm font-normal">{projects.length}</span>
+    </h1>
+    <div class="mt-10">
+      <ProjectsList projects={projects} label="All projects" headingLevel="h2" />
+    </div>
+  </div>
+</Base>

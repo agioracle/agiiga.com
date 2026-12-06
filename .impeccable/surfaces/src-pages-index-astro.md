@@ -2,7 +2,7 @@
 version: 1
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/notes/index.astro"]
+related_targets: ["src/pages/notes/index.astro", "src/pages/projects.astro", "src/components/projects/ProjectsList.astro"]
 ---
 
 # agiiga homepage
@@ -17,3 +17,5 @@ FORM: Owner-approved personal creator homepage, direct code implementation, exis
 SIGNATURE: Actual BeforeShorts time-wallet screenshot beside a concise account of its earning mechanism.
 
 Confirmed owner answers: personal creator homepage, foreground BeforeShorts/other projects/notes; direct code implementation.
+
+Projects are maintained as one Markdown file per entry in `src/content/projects/`. The homepage and `/projects/` share `getProjects()` and `ProjectsList.astro`, including publication filtering, ordering, descriptions, links, and responsive presentation.

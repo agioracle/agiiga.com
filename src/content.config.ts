@@ -17,4 +17,28 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { notes };
+// One file per project; both the homepage and /projects use this collection.
+const projects = defineCollection({
+  loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      href: z.union([z.string().regex(/^\/(?!\/)/), z.url({ protocol: /^https?$/ })]),
+      description: z.string(),
+      category: z.string(),
+      order: z.number().int().default(0),
+      draft: z.boolean().default(false),
+      featured: z
+        .object({
+          tagline: z.string(),
+          icon: image(),
+          screenshot: image(),
+          screenshotAlt: z.string(),
+          cta: z.string(),
+          platform: z.string(),
+        })
+        .optional(),
+    }),
+});
+
+export const collections = { notes, projects };

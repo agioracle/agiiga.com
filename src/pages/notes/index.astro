@@ -2,18 +2,19 @@
 import Base from '../../layouts/Base.astro';
 import NotesTable from '../../components/notes/NotesTable.astro';
 import { getNotes } from '../../lib/notes';
-import { ui } from '../../config';
+import { notebook, ui } from '../../config';
 
 const notes = await getNotes();
 ---
 
-<Base title="Notes" description={ui.notesDescription(notes.length)}>
+<Base title={notebook.name} description={notebook.description}>
   <div class="max-w-wide mx-auto px-4 pt-12">
     <h1 class="mono flex items-baseline gap-[2ch] text-2xl font-medium">
-      {ui.notes} <span class="text-muted text-sm font-normal">{notes.length}</span>
+      {notebook.name} <span class="text-muted text-sm font-normal">{notes.length}</span>
     </h1>
+    <p class="max-w-content mt-6 text-lg leading-relaxed text-pretty">{notebook.description}</p>
     {notes.length > 0 ? (
-      <div class="mt-4">
+      <div class="mt-10">
         <NotesTable notes={notes} label={ui.allNotes} years />
       </div>
     ) : (

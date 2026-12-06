@@ -18,5 +18,11 @@
 */
 
 :root {
-  --font-body: 'Source Han Serif SC', Helvetica, Charter, 'Source Code Pro', 'Iowan Old Style', Georgia, serif;
+  --font-body:
+    'Source Han Serif SC', Helvetica, Charter, 'Source Code Pro', 'Iowan Old Style', Georgia, serif;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--on-primary);
 }

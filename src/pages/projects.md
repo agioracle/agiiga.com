@@ -10,7 +10,7 @@ description: What I am working on.
 ## [Promptfolio](https://www.promptfolio.art/)
 Collect, Manage and Remix AI art prompt.
 
-## [BeforeShorts](https://apps.apple.com/us/app/beforeshorts/id6819993703)
+## [BeforeShorts](/app/beforeshorts/)
 Earn screen time, Enjoy your scroll.
 
 

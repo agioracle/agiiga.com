@@ -27,3 +27,8 @@ pnpm-debug.log*
 
 # wrangler local state
 .wrangler/
+
+# Local design review artifacts
+.impeccable/review/
+.impeccable/questions/
+.impeccable/hook.cache.json

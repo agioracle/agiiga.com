@@ -10,6 +10,9 @@ const DIST = 'dist';
 const PAGES = [
   '/index.html',
   '/notes/',
+  '/app/beforeshorts/',
+  '/app/beforeshorts/support/',
+  '/app/beforeshorts/privacy/',
   '/notes/billing-rebuild-log/',
   '/notes/css-for-notes/',
   '/about/',

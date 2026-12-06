@@ -1,0 +1,22 @@
+---
+import product from '../../../data/beforeshorts/index.html?raw';
+import support from '../../../data/beforeshorts/support.html?raw';
+import privacy from '../../../data/beforeshorts/privacy.html?raw';
+
+// Render the complete migrated documents, keeping the policy free of
+// analytics, external font requests, and the main site's theme storage.
+export function getStaticPaths() {
+  return [
+    { params: { page: undefined }, props: { html: product } },
+    { params: { page: 'support' }, props: { html: support } },
+    { params: { page: 'privacy' }, props: { html: privacy } },
+  ];
+}
+
+interface Props {
+  html: string;
+}
+const { html } = Astro.props;
+---
+
+<Fragment set:html={html} />

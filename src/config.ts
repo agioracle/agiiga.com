@@ -1,9 +1,9 @@
 // src/config.ts — single entry point for site settings. Everything site-specific lives here; never hardcode in components.
 export const site = {
-  name: 'agi’s notes',
+  name: 'agiiga',
   description: 'On this Pale Blue Dot, we dream, we doubt, we love, and we create.',
-  url: 'https://notes.agiiga.com',
-  locale: 'cn', // BCP 47, e.g. 'en', 'ko'
+  url: 'https://agiiga.com',
+  locale: 'zh-CN', // BCP 47, e.g. 'en', 'ko'
   author: 'agioracle', // Fictional demo author. Replace with your name
   defaultOgImage: '/og-default.png',
   // The README line on the home page, above the table of notes. One or two sentences.
@@ -13,6 +13,7 @@ export const site = {
 // The header links, in order. Lowercase labels: the header prints them as paths, `/notes`.
 export const nav = {
   header: [
+    { label: 'home', href: '/' },
     { label: 'notes', href: '/notes' },
     { label: 'projects', href: '/projects' },
     { label: 'about', href: '/about' },
@@ -23,6 +24,11 @@ export const seo = {
   titleTemplate: `%s · ${site.name}`,
   twitterHandle: '',
   jsonLd: { type: 'Person' as 'Person' | 'Organization', name: site.author },
+};
+
+export const notebook = {
+  name: 'agi’s notes',
+  description: site.lede,
 };
 
 export const monoline = {

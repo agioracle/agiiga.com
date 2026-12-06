@@ -33,7 +33,7 @@ The format is too tilted toward moments of trouble. I notice friction and write 
 
 I would also write the notes in front of the participant when I can. A few of the best sessions this year ended with me reading back my notes aloud and asking whether they were right. Twice the participant corrected me, and both corrections were better than what I had written.
 
-The interviews feed into this too. The questions I keep coming back to are in a [separate note](/notes/interview-questions), and they have not changed much, which I find reassuring.
+The interviews feed into this too. The questions I keep coming back to are in a [separate note](./interview-questions.md), and they have not changed much, which I find reassuring.
 
 ## Practical bits
 

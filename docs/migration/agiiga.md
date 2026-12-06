@@ -1,6 +1,6 @@
 # agiiga website migration
 
-Prepared on 2026-12-06. Production cutover is pending DNS authorization.
+Prepared on 2026-12-06. The owner explicitly authorized moving DNS management from GoDaddy to Cloudflare's free plan and changing nameservers. The complete GoDaddy zone backup and Cloudflare record comparison are complete. Production cutover is pending the registrar nameserver change.
 
 ## Routes and preserved content
 
@@ -31,10 +31,20 @@ Existing Cloudflare Pages project: `agi-notes`, connected to `agioracle/agi-note
 
 The apex domain is currently delegated to GoDaddy: `ns27.domaincontrol.com`, `ns28.domaincontrol.com`. Cloudflare's Pages dashboard explicitly requires transferring DNS management before binding `agiiga.com`. Automatic approval review rejected selecting the free DNS plan because the user had not specifically authorized the DNS-management change and its impact on other services. No nameservers were changed and no plan selection was completed. The account may show an incomplete domain onboarding entry.
 
-After explicit owner approval:
+## Authorized DNS setup progress
 
-1. Export and inventory all GoDaddy DNS records, including mail, verification records, subdomains, and any DNSSEC configuration.
-2. Complete Cloudflare's free DNS-zone setup, import and compare all records, and get the assigned Cloudflare nameservers. Keep unrelated records intact.
+On 2026-12-06, after the owner's explicit authorization, Cloudflare's free plan was selected. The assigned nameservers are `julissa.ns.cloudflare.com` and `noel.ns.cloudflare.com`. No registrar nameservers have been changed.
+
+The complete GoDaddy zone was exported from the owner's signed-in `wallezen` Chrome window and archived at `dns-backups/godaddy-2026-12-06.zone`. It contains 12 source records, including GoDaddy-managed SOA/NS and one Parked A entry. All eight application records (two CNAME, three MX, three TXT) were checked against Cloudflare. The missed `notes` CNAME was added with the original `agi-notes.pages.dev` target. `_domainconnect` was changed from the scan's automatic proxy setting to DNS-only, matching the original CNAME behavior. Reloading the Cloudflare DNS page confirmed both CNAMEs and all six email/verification records persisted. The two scanned A addresses represent GoDaddy's Parked entry and will be replaced when Pages binds the apex. Cloudflare currently uses Auto TTL; original TTLs are preserved in the source backup.
+
+`dns-backups/cloudflare-pre-cutover-2026-12-06.json` records the observed target configuration and comparison. A direct query to 1.1.1.1 returned no parent DS answer, with a signed negative .com response; delegation still points to ns27/ns28.domaincontrol.com.
+
+The owner explicitly permitted reading and operating the signed-in GoDaddy window, including visible tab titles. The export succeeded, but after a browser-control reset automatic review rejected rebinding the entire Chrome app, requiring a tab-scoped connection unavailable for that signed-in profile. No workaround or registrar mutation was attempted after that rejection. The remaining nameserver update requires manual user control or a properly connected GoDaddy tab. Pages was checked again and still requires DNS transfer completion before it will bind the apex.
+
+Remaining cutover steps:
+
+1. **Complete:** source zone exported and application records compared; no parent DS record found.
+2. **Complete:** Cloudflare free zone prepared; original application records preserved, missed notes record added, assigned nameservers recorded above.
 3. Change the nameservers at GoDaddy, then verify authoritative DNS and existing services. If DNSSEC is enabled, handle the delegation transition without leaving a stale DS record.
 4. Add `agiiga.com` to the existing Pages project's custom domains and verify HTTPS activation. Keep `notes.agiiga.com` attached so its redirects work.
 5. Merge the reviewed website branch to `main`, wait for Pages deployment, then verify the primary homepage, notes, all app pages, RSS, sitemap and host redirects.

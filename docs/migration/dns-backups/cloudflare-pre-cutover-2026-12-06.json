@@ -1,0 +1,72 @@
+{
+  "domain": "agiiga.com",
+  "source_backup_sha256": "ee351b29f7146bded7903299ad647dd6102e57f5199937f1c78ea952d760f084",
+  "source_records": 12,
+  "preserved_application_records": 8,
+  "observed_cloudflare_records": [
+    {
+      "name": "agiiga.com",
+      "type": "A",
+      "content": "15.197.148.33",
+      "proxied": true
+    },
+    {
+      "name": "agiiga.com",
+      "type": "A",
+      "content": "3.33.130.190",
+      "proxied": true
+    },
+    {
+      "name": "_domainconnect.agiiga.com",
+      "type": "CNAME",
+      "content": "_domainconnect.gd.domaincontrol.com",
+      "proxied": false
+    },
+    {
+      "name": "notes.agiiga.com",
+      "type": "CNAME",
+      "content": "agi-notes.pages.dev",
+      "proxied": false
+    },
+    {
+      "name": "agiiga.com",
+      "type": "MX",
+      "content": "mx1.feishu.cn",
+      "priority": 1
+    },
+    {
+      "name": "agiiga.com",
+      "type": "MX",
+      "content": "mx2.feishu.cn",
+      "priority": 5
+    },
+    {
+      "name": "agiiga.com",
+      "type": "MX",
+      "content": "mx3.feishu.cn",
+      "priority": 10
+    },
+    {
+      "name": "agiiga.com",
+      "type": "TXT",
+      "content": "7RjqTntS4uBVV!k6"
+    },
+    {
+      "name": "agiiga.com",
+      "type": "TXT",
+      "content": "v=spf1 +include:_netblocks.m.feishu.cn -all"
+    },
+    {
+      "name": "agiiga.com",
+      "type": "TXT",
+      "content": "verification-code-site-App_feishu=YOmitlq3MK1AJuA5KmzS"
+    }
+  ],
+  "nameservers": [
+    "julissa.ns.cloudflare.com",
+    "noel.ns.cloudflare.com"
+  ],
+  "registrar_nameservers_changed": false,
+  "dnssec_parent_ds": "No DS answer from 1.1.1.1 on 2026-12-06; signed .com negative response observed.",
+  "notes": "Observed in Cloudflare DNS UI after reload. Cloudflare manages its own SOA/NS; GoDaddy Parked A expands to two addresses. Target TTLs remain Auto."
+}
